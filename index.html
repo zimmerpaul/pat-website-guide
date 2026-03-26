@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pat Shuldiner - Website Guide</title>
+  <style>
+    /* ── Reset & Base ──────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #2c3e50;
+      background: #f8f9fa;
+    }
+
+    /* ── Sticky Header ─────────────────────────── */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1a1a2e;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+    .top-bar h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .top-bar .quick-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0073e6;
+      color: white;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .top-bar .quick-links a:hover {
+      background: #005bb5;
+    }
+
+    .top-bar .quick-links a .icon {
+      font-size: 15px;
+    }
+
+    /* ── Layout ─────────────────────────────────── */
+    .page-wrapper {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ── Sidebar Nav ───────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 60px;
+      width: 260px;
+      min-width: 260px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      padding: 24px 16px;
+      background: white;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .sidebar h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #999;
+      margin-bottom: 12px;
+      padding-left: 8px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 8px 12px;
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+      border-radius: 6px;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+
+    .sidebar a:hover {
+      background: #e8f4fd;
+      color: #0073e6;
+    }
+
+    .sidebar a.active {
+      background: #0073e6;
+      color: white;
+      font-weight: 600;
+    }
+
+    .sidebar .divider {
+      height: 1px;
+      background: #eee;
+      margin: 12px 8px;
+    }
+
+    /* ── Main Content ──────────────────────────── */
+    .main-content {
+      flex: 1;
+      padding: 32px 40px 80px;
+      max-width: 780px;
+    }
+
+    /* ── Hero Section ──────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 48px 0 36px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      color: #0073e6;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #777;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── Section Headings ──────────────────────── */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: #0073e6;
+      color: white;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      color: #1a1a2e;
+    }
+
+    .sub-heading {
+      font-size: 18px;
+      color: #0073e6;
+      font-weight: 700;
+      margin: 24px 0 12px;
+    }
+
+    /* ── Steps ──────────────────────────────────── */
+    .steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding: 12px 16px 12px 56px;
+      margin-bottom: 8px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      transition: box-shadow 0.2s;
+    }
+
+    .steps li:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      width: 28px;
+      height: 28px;
+      background: #e8f4fd;
+      color: #0073e6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ── Action Buttons (links to Squarespace) ── */
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0073e6;
+      color: white !important;
+      text-decoration: none !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 6px 4px 6px 0;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0,115,230,0.3);
+    }
+
+    .action-link:hover {
+      background: #005bb5;
+      box-shadow: 0 4px 12px rgba(0,115,230,0.4);
+      transform: translateY(-1px);
+    }
+
+    .action-link .arrow {
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+
+    .action-link:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .action-link.green {
+      background: #27ae60;
+      box-shadow: 0 2px 6px rgba(39,174,96,0.3);
+    }
+
+    .action-link.green:hover {
+      background: #1e8449;
+    }
+
+    .action-link.orange {
+      background: #e67e22;
+      box-shadow: 0 2px 6px rgba(230,126,34,0.3);
+    }
+
+    .action-link.orange:hover {
+      background: #d35400;
+    }
+
+    /* ── Tip & Warning Boxes ───────────────────── */
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+
+    .tip strong {
+      color: #e65100;
+    }
+
+    .warning {
+      background: #fde8e8;
+      border-left: 4px solid #e74c3c;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 15px;
+    }
+
+    .warning strong {
+      color: #c0392b;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border: 2px solid #0073e6;
+      padding: 20px 24px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .info-box h3 {
+      color: #0073e6;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .info-box p {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .info-box code {
+      background: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    /* ── Reference Table ───────────────────────── */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .ref-table th {
+      background: #0073e6;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ref-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+    }
+
+    .ref-table tr:nth-child(even) td {
+      background: #f8f9fa;
+    }
+
+    .ref-table tr:hover td {
+      background: #e8f4fd;
+    }
+
+    /* ── Keyboard shortcuts ────────────────────── */
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* ── Footer ─────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 32px;
+      color: #999;
+      font-size: 14px;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 40px;
+    }
+
+    /* ── Responsive ─────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main-content { padding: 20px 16px 60px; }
+      .top-bar { flex-direction: column; gap: 8px; }
+      .top-bar .quick-links { justify-content: center; }
+      .hero h1 { font-size: 28px; }
+      .section-header h2 { font-size: 20px; }
+    }
+
+    /* ── Print Styles ──────────────────────────── */
+    @media print {
+      .top-bar, .sidebar { display: none; }
+      .main-content { max-width: 100%; padding: 0; }
+      .action-link { border: 1px solid #333; color: #333 !important; background: white; box-shadow: none; }
+      .action-link::after { content: " (" attr(href) ")"; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- STICKY TOP BAR WITH QUICK LINKS               -->
+<!-- ═══════════════════════════════════════════════ -->
+<header class="top-bar">
+  <h1>Pat's Website Guide</h1>
+  <nav class="quick-links">
+    <a href="https://www.squarespace.com/login" target="_blank" rel="noopener">
+      <span class="icon">🔑</span> Log In
+    </a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">
+      <span class="icon">📄</span> Edit Pages
+    </a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">
+      <span class="icon">🖼</span> Asset Library
+    </a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com" target="_blank" rel="noopener">
+      <span class="icon">🌐</span> View Website
+    </a>
+  </nav>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SIDEBAR NAVIGATION                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav class="sidebar">
+    <h2>Guide Sections</h2>
+    <a href="#logging-in">1. Logging In</a>
+    <a href="#finding-your-way">2. Finding Your Way Around</a>
+    <a href="#adding-photos">3. Adding New Photos</a>
+    <a href="#replacing-photos">4. Replacing a Photo</a>
+    <a href="#deleting-photos">5. Deleting a Photo</a>
+    <a href="#saving">6. Saving & Publishing</a>
+    <a href="#downloading">7. Downloading for Instagram</a>
+    <a href="#cheat-sheet">8. Quick Reference</a>
+    <div class="divider"></div>
+    <h2>Quick Links</h2>
+    <a href="https://www.squarespace.com/login" target="_blank" rel="noopener">🔑 Log into Squarespace</a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com/config/" target="_blank" rel="noopener">⚙️ Open Site Editor</a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">📄 Pages</a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">🖼 Asset Library</a>
+    <a href="https://ellipsoid-cello-s6sy.squarespace.com" target="_blank" rel="noopener">🌐 View Your Website</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MAIN CONTENT                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Pat Shuldiner</h1>
+      <h2>Website Guide</h2>
+      <p>A step-by-step guide to updating your Squarespace website and downloading your artwork for Instagram.</p>
+    </div>
+
+    <div class="tip" style="text-align:center; font-size:16px; margin-bottom:36px;">
+      <strong>How to use this guide:</strong> Keep this page open in one browser tab. Use the blue buttons to open Squarespace in a <em>new tab</em>, then follow the steps here. No more switching back and forth!
+    </div>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 1: LOGGING IN                      -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="logging-in">
+      <div class="section-header">
+        <span class="section-number">1</span>
+        <h2>Logging Into Your Website</h2>
+      </div>
+
+      <p>Before you can make any changes, you need to log into Squarespace. Click the button below to open the login page (it will open in a new tab):</p>
+
+      <p style="margin: 16px 0;">
+        <a class="action-link green" href="https://www.squarespace.com/login" target="_blank" rel="noopener">
+          🔑 Open Squarespace Login <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>The login page will open in a <strong>new tab</strong>. Come back to this tab to read the next step.</li>
+        <li>Type in your email address: <strong>pshuldiner@aol.com</strong></li>
+        <li>Type in your password and click the <strong>"Log In"</strong> button.</li>
+        <li>After logging in, you will see a list of your websites. Click on <strong>"Pat Shuldiner"</strong> to open your site.</li>
+        <li>You are now in the <strong>Squarespace Editor</strong>! You will see a dark sidebar on the left with options like <strong>Pages</strong>, <strong>Styles</strong>, <strong>Assets</strong>, and more. Your website preview appears on the right side.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Forgot your password?</strong> Click "Can't log in?" on the login page. Squarespace will send a reset link to your email at pshuldiner@aol.com.
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 2: FINDING YOUR WAY                -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="finding-your-way">
+      <div class="section-header">
+        <span class="section-number">2</span>
+        <h2>Finding Your Way Around the Editor</h2>
+      </div>
+
+      <p>Once you're logged in, the Squarespace Editor has a <strong>dark sidebar on the left side</strong> of the screen. Here are the most important sections:</p>
+
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th style="width:160px;">Menu Item</th>
+            <th>What It Does</th>
+            <th style="width:100px;">Go There</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pages</strong></td>
+            <td>Shows all the pages on your website (Home, About, Contact)</td>
+            <td><a class="action-link" style="font-size:12px; padding:4px 10px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">Open &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Styles</strong></td>
+            <td>Controls fonts, colors, and the overall look of your site</td>
+            <td><a class="action-link" style="font-size:12px; padding:4px 10px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/design" target="_blank" rel="noopener">Open &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Assets</strong></td>
+            <td>Your image library &mdash; all the photos you've uploaded live here</td>
+            <td><a class="action-link" style="font-size:12px; padding:4px 10px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">Open &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Edit</strong> (button)</td>
+            <td>Opens the page so you can make changes to it</td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:16px;">Your website currently has these pages: <strong>About</strong> and <strong>Contact</strong> are under Main Navigation. Your <strong>Home</strong> page (with all your artwork) is listed under <strong>"Not Linked"</strong> &mdash; this is normal! It's still your main page.</p>
+
+      <div class="tip">
+        <strong>The "Edit" button</strong> appears near the top of the preview area on the right side of the screen. This is the most important button &mdash; it's how you start making changes to any page.
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 3: ADDING PHOTOS                   -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="adding-photos">
+      <div class="section-header">
+        <span class="section-number">3</span>
+        <h2>Adding New Photos to Your Website</h2>
+      </div>
+
+      <h3 class="sub-heading">Method A: Add a photo directly to your page</h3>
+
+      <p>First, open the Pages editor:</p>
+      <p style="margin: 12px 0;">
+        <a class="action-link" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">
+          📄 Open Pages <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>In the Pages panel, click on <strong>"Home"</strong> (it's under "Not Linked").</li>
+        <li>Click the <strong>"Edit"</strong> button in the top area of the page preview on the right.</li>
+        <li>Your page is now in <strong>Edit Mode</strong>. You'll see blue outlines around different sections. Each painting is in its own section.</li>
+        <li>Hover your mouse <strong>between two existing painting sections</strong>. You'll see a <strong>blue line</strong> with a <strong>+ (plus) button</strong> appear.</li>
+        <li>Click the <strong>+ button</strong>. A menu of block types will appear.</li>
+        <li>Click <strong>"Image"</strong> from the list of options.</li>
+        <li>A new image block will appear. Click on it and then click <strong>"Upload Image"</strong>, or drag a photo from your computer into the block.</li>
+        <li>Once the image uploads, you can add a caption (like "Acrylic on canvas") by clicking below the image.</li>
+        <li>Click <strong>"Save"</strong> in the top-left corner when you're done.</li>
+      </ol>
+
+      <h3 class="sub-heading">Method B: Upload photos to your Asset Library first</h3>
+
+      <p>This is useful if you want to upload several photos at once before placing them on your page:</p>
+      <p style="margin: 12px 0;">
+        <a class="action-link orange" href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">
+          🖼 Open Asset Library <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>You'll see your <strong>Asset Library</strong> &mdash; a grid of all your uploaded images. You currently have 12 files here.</li>
+        <li>Click the <strong>"Upload"</strong> button near the top of the Asset Library panel.</li>
+        <li>A file picker will open. Navigate to the photos on your computer, select one or more images, and click <strong>"Open"</strong>.</li>
+        <li>The images will upload and appear in your Asset Library. You can now use them anywhere on your website!</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Photo tips:</strong> Use high-quality photos that are at least 1500 pixels wide. JPG format works great for paintings. Make sure your photos are well-lit and in focus!
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 4: REPLACING PHOTOS                -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="replacing-photos">
+      <div class="section-header">
+        <span class="section-number">4</span>
+        <h2>Replacing an Existing Photo</h2>
+      </div>
+
+      <p>If you want to swap out one of the paintings for a new one:</p>
+
+      <p style="margin: 12px 0;">
+        <a class="action-link" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">
+          📄 Open Pages <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>Click <strong>"Home"</strong> (under "Not Linked"), then click the <strong>"Edit"</strong> button.</li>
+        <li>Click directly on the painting image you want to replace. A small toolbar will appear above or near the image.</li>
+        <li>Look for a <strong>pencil icon</strong> (edit) or click on the image block. An editing panel will appear.</li>
+        <li>You'll see the current image with options. Click <strong>"Replace"</strong> or the <strong>trash can icon</strong> to remove the old image, then upload a new one.</li>
+        <li>Upload your new painting image from your computer.</li>
+        <li>Update the caption if needed and click <strong>"Save"</strong>.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Made a mistake?</strong> Don't panic! Just click <strong>"Exit"</strong> without saving, and your page will go back to exactly the way it was before you started editing.
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 5: DELETING PHOTOS                 -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="deleting-photos">
+      <div class="section-header">
+        <span class="section-number">5</span>
+        <h2>Deleting a Photo</h2>
+      </div>
+
+      <p style="margin-bottom: 12px;">
+        <a class="action-link" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">
+          📄 Open Pages <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>Click <strong>"Home"</strong> (under "Not Linked"), then click the <strong>"Edit"</strong> button.</li>
+        <li>Hover over the section containing the painting you want to remove. A small toolbar will appear at the top-right of that section.</li>
+        <li>Click the <strong>trash can icon</strong>, or look for a <strong>"Delete Section"</strong> option in the section menu (three dots or gear icon).</li>
+        <li>Squarespace will ask you to confirm. Click <strong>"Delete"</strong> to confirm.</li>
+        <li>Click <strong>"Save"</strong> in the top-left corner.</li>
+      </ol>
+
+      <div class="warning">
+        <strong>Good news:</strong> Deleting a section from your page does <strong>NOT</strong> delete the image from your Asset Library. The original image is still saved in Assets if you want to use it again later.
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 6: SAVING                          -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="saving">
+      <div class="section-header">
+        <span class="section-number">6</span>
+        <h2>Saving & Publishing Your Changes</h2>
+      </div>
+
+      <p>After making changes, you need to <strong>save</strong> them:</p>
+
+      <ol class="steps">
+        <li>Click the <strong>"Save"</strong> button in the <strong>top-left corner</strong> of the screen. You can also press <kbd>&#8984; Command</kbd> + <kbd>S</kbd> on your keyboard.</li>
+        <li>Click <strong>"Exit"</strong> to leave Edit Mode and return to the normal editor view.</li>
+      </ol>
+
+      <p style="margin-top:12px;">Your changes are now <strong>live</strong>! Since your website is already published, saving your edits will immediately update what visitors see.</p>
+
+      <div class="tip">
+        <strong>Always preview</strong> your website after saving! Click the preview area on the right to make sure your new photos look good and are in the right order.
+        <br><br>
+        <a class="action-link" style="font-size:13px;" href="https://ellipsoid-cello-s6sy.squarespace.com" target="_blank" rel="noopener">
+          🌐 Preview Your Website <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 7: DOWNLOADING FOR INSTAGRAM       -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="downloading">
+      <div class="section-header">
+        <span class="section-number">7</span>
+        <h2>Downloading Your Images for Instagram</h2>
+      </div>
+
+      <p>You can download the painting images from your website to post on Instagram. There are two easy ways:</p>
+
+      <h3 class="sub-heading">Method A: Download from your Asset Library (Easiest!)</h3>
+
+      <p style="margin: 12px 0;">
+        <a class="action-link orange" href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">
+          🖼 Open Asset Library <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>You'll see all your uploaded images in a grid.</li>
+        <li>Click on the image you want to download.</li>
+        <li>A larger preview will appear. Look for a <strong>download icon</strong> (an arrow pointing down) or a <strong>"Download"</strong> option.</li>
+        <li>Click it to save the image to your computer (usually to your <strong>Downloads</strong> folder).</li>
+      </ol>
+
+      <h3 class="sub-heading">Method B: Save directly from your website</h3>
+
+      <p style="margin: 12px 0;">
+        <a class="action-link" href="https://ellipsoid-cello-s6sy.squarespace.com" target="_blank" rel="noopener">
+          🌐 Open Your Website <span class="arrow">&rarr;</span>
+        </a>
+      </p>
+
+      <ol class="steps">
+        <li>Find the painting image you want to save.</li>
+        <li><strong>On a Mac:</strong> Hold down the <kbd>Control</kbd> key and click on the image. A menu will appear.</li>
+        <li>Click <strong>"Save Image As..."</strong> from the menu.</li>
+        <li>Choose where to save the image on your computer (your Desktop or Downloads folder is a good spot) and click <strong>"Save"</strong>.</li>
+      </ol>
+
+      <h3 class="sub-heading">Getting images to Instagram</h3>
+
+      <p>Once the images are saved on your computer:</p>
+
+      <ol class="steps">
+        <li><strong>Email the photo to yourself</strong> or use <strong>AirDrop</strong> to send it to your phone.</li>
+        <li>Open the <strong>Instagram app</strong> on your phone.</li>
+        <li>Tap the <strong>+ (plus)</strong> button at the bottom of the screen to create a new post.</li>
+        <li>Select the painting photo from your phone's photo library.</li>
+        <li>Add a caption (e.g., "Acrylic on canvas, 2021") and tap <strong>"Share"</strong>.</li>
+      </ol>
+
+      <div class="tip">
+        <strong>Instagram tip:</strong> Instagram works best with square images (1080 &times; 1080 pixels) or portrait-oriented images (1080 &times; 1350 pixels). Your paintings are already portrait-oriented, so they should look great!
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────── -->
+    <!-- PART 8: CHEAT SHEET                     -->
+    <!-- ─────────────────────────────────────── -->
+    <section class="section" id="cheat-sheet">
+      <div class="section-header">
+        <span class="section-number">8</span>
+        <h2>Quick Reference Cheat Sheet</h2>
+      </div>
+
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th style="width:180px;">I want to...</th>
+            <th>Do this...</th>
+            <th style="width:90px;">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Log in</strong></td>
+            <td>Go to squarespace.com/login, enter your email &amp; password</td>
+            <td><a class="action-link green" style="font-size:11px; padding:3px 8px;" href="https://www.squarespace.com/login" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Edit my home page</strong></td>
+            <td>Pages &rarr; Home &rarr; click "Edit"</td>
+            <td><a class="action-link" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Add a new painting</strong></td>
+            <td>Edit mode &rarr; hover between sections &rarr; click + &rarr; "Image" &rarr; upload</td>
+            <td><a class="action-link" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Replace a painting</strong></td>
+            <td>Edit mode &rarr; click the image &rarr; "Replace" &rarr; upload new photo</td>
+            <td><a class="action-link" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Delete a painting</strong></td>
+            <td>Edit mode &rarr; hover over section &rarr; trash icon &rarr; confirm</td>
+            <td><a class="action-link" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/pages" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Save my changes</strong></td>
+            <td>Click "Save" (top-left) or press <kbd>&#8984;</kbd> + <kbd>S</kbd></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td><strong>Upload to Asset Library</strong></td>
+            <td>Assets &rarr; click "Upload"</td>
+            <td><a class="action-link orange" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Download an image for Instagram</strong></td>
+            <td>Assets &rarr; click image &rarr; download icon</td>
+            <td><a class="action-link orange" style="font-size:11px; padding:3px 8px;" href="https://ellipsoid-cello-s6sy.squarespace.com/config/assets" target="_blank" rel="noopener">Go &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Get images to my phone</strong></td>
+            <td>Email photos to yourself or use AirDrop (Mac/iPhone)</td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box" style="margin-top:24px;">
+        <h3>Your Important Info</h3>
+        <p><strong>Website Address:</strong> <a href="https://ellipsoid-cello-s6sy.squarespace.com" target="_blank" rel="noopener">ellipsoid-cello-s6sy.squarespace.com</a></p>
+        <p><strong>Login Email:</strong> pshuldiner@aol.com</p>
+        <p><strong>Login Page:</strong> <a href="https://www.squarespace.com/login" target="_blank" rel="noopener">squarespace.com/login</a></p>
+        <p><strong>Need Help?</strong> Squarespace has support at <a href="https://support.squarespace.com" target="_blank" rel="noopener">support.squarespace.com</a>, or call Paul!</p>
+      </div>
+    </section>
+
+    <div class="footer">
+      Made with love by Paul &middot; March 2026
+    </div>
+
+  </main>
+</div>
+
+<!-- Sidebar active-state highlighting -->
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.sidebar a[href^="#"]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
